@@ -16,7 +16,7 @@ const reasons = [
   ["Ambiguity-friendly", "Turn early-stage uncertainty into clear next steps."],
   ["Fast MVP delivery", "Build the smallest credible product quickly."],
   ["Scalable foundations", "Avoid technical decisions that force rewrites later."],
-  ["AI-native approach", "Use AI where it creates real product leverage."],
+  ["Practical AI integration", "Assess where AI can usefully support a business workflow."],
   ["Startup mindset", "Optimize for outcomes, users, and momentum."],
 ];
 
@@ -43,7 +43,7 @@ const journey = [
 const enterpriseBackedExperience = ["Banking platforms", "Payroll systems", "AI-powered products", "Government procurement platforms", "Financial services software", "Startup SaaS products"];
 
 const caseStudies = [
-  ["Upbeater", "Joined early as a founding engineer and helped translate founder direction into a production-ready SaaS foundation."],
+  ["Upbeater", "Built the initial Human-AI Workforce Platform MVP with AI-powered onboarding as a part-time Founding Engineer at this Europe-based startup."],
   ["Expertlinx", "Product engineering and consulting across client products, business applications, SaaS workflows, and operational systems."],
   ["AI Hackathon Project", "Built Terra, a first-place LLM assistant focused on practical workflow automation and rapid product execution."],
 ];

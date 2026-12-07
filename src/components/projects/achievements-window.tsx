@@ -2,10 +2,10 @@ import { StaggerGroup, StaggerItem } from "@/components/ui/motion";
 
 const achievements = [
   { metric: "5x", title: "Achiever of the Month", detail: "Recognized at Techlogix for consistent high-impact delivery." },
-  { metric: "#1", title: "AI Hackathon Winner", detail: "Built Terra AI Assistant for practical team workflow automation." },
-  { metric: "150+", title: "Frontend Features", detail: "Delivered enterprise frontend features across payroll, expansion, SaaS, and AI-assisted product systems." },
-  { metric: "AI", title: "AI-Assisted Product Delivery", detail: "Built and shipped product features faster using AI-assisted development, automation, and modern engineering workflows." },
-  { metric: "85%", title: "Code Coverage", detail: "Raised quality bar with Jest, Enzyme, and RTL patterns." },
+  { metric: "#1", title: "AI Hackathon Winner", detail: "First place as a team at Techlogix’s 2024 AI Hackathon with TERRA." },
+  { metric: "50+", title: "Frontend Features", detail: "Delivered enterprise frontend features across payroll, expansion, SaaS, and AI-assisted product systems." },
+  { metric: "AI", title: "AI-Assisted Product Delivery", detail: "Use AI-assisted development, automation, and engineering workflows to support product implementation." },
+  { metric: "~85%", title: "Code Coverage", detail: "Raised quality bar with Jest, Enzyme, and RTL patterns." },
   { metric: "Global", title: "Payroll Systems", detail: "Built for enterprise scale, reliability, and clear UX." },
 ];
 

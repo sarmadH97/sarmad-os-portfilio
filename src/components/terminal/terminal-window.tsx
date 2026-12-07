@@ -56,8 +56,8 @@ const commands: Record<string, string> = {
     "• AI-powered product development",
     "",
     "Role:",
-    "• Senior Software Engineer",
-    "• Product Engineer",
+    "• Full-stack Software Engineer",
+    "• AI Engineering & Product Development",
     "",
     "Experience Highlights:",
     "• Global Digital Banking Platform",
@@ -81,11 +81,11 @@ const commands: Record<string, string> = {
     "• Deliver AI-enabled products",
   ].join("\n"),
   skills:
-    "Capabilities:\n• Product-minded frontend engineering\n• MVP architecture\n• API integration\n• AI workflow design\n• Secure delivery\n• Azure/AWS deployment\n• Pragmatic technical leadership",
+    "Capabilities:\n• Product-minded frontend engineering\n• MVP architecture\n• API integration\n• LLM integrations, RAG, Codex CLI and MCP workflows\n• Secure delivery\n• Azure/AWS deployment\n• Pragmatic technical leadership",
   projects:
-    "Projects:\n• Upbeater — AI-native startup platform\n• AI-Powered Government Procurement Platform — government procurement AI workflows\n• Global Payroll & Workforce Management Platform — enterprise payroll platform\n• Middle East Financial Services Platform — financial services workflows\n• Terra AI Assistant — hackathon-winning workflow assistant",
+    "Projects:\n• Upbeater — Human-AI Workforce Platform MVP\n• AI-Powered Government Procurement Platform — government procurement AI workflows\n• Global Payroll & Workforce Management Platform — enterprise payroll platform\n• Middle East Financial Services Platform — financial services workflows\n• TERRA — 2024 team hackathon winner",
   experience:
-    "Experience:\n• Global Digital Banking Platform — banking, security, performance\n• Global Payroll & Workforce Management Platform — payroll and workforce management\n• AI-Powered Government Procurement Platform — government procurement AI\n• Middle East Financial Services Platform — currency exchange and financial services\n• Upbeater — founding engineer startup execution",
+    "Experience:\n• Global Digital Banking Platform — banking, security, performance\n• Global Payroll & Workforce Management Platform — payroll and workforce management\n• AI-Powered Government Procurement Platform — government procurement AI\n• Middle East Financial Services Platform — currency exchange and financial services\n• Upbeater — Founding Engineer, Europe-based startup\\n• ExpertLinx — freelance software engineering, Canada\\n• Techlogix — Principal Software Engineer",
   founder:
     "Founder support:\n• Validate product direction\n• Define MVP scope\n• Choose sensible architecture\n• Integrate AI where it creates leverage\n• Launch production-ready systems without overengineering",
   favorites: [

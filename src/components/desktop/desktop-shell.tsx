@@ -7,23 +7,24 @@ import { AchievementsWindow } from "@/components/projects/achievements-window";
 import { SkillsWindow } from "@/components/projects/skills-window";
 import { IndustriesSection } from "@/components/projects/industries-section";
 import { SiteShell } from "./site-shell";
-import { RESUME_URL } from "@/lib/links";
+import { CONTACT_URL } from "@/lib/links";
+import { AboutWindow } from "@/components/projects/about-window";
 import { HeroProfile } from "./hero-profile";
 
-const upbeaterStack = ["React", ".NET", "OpenAI", "AI Workflows"];
+const upbeaterStack = ["React", "TypeScript", "FastAPI", "PostgreSQL"];
 
 const upbeaterContributions = [
   "Product Architecture",
   "Frontend Engineering",
-  "Backend Integration",
-  "AI Workflow Planning",
+  "Full-stack Development",
+  "AI Engineering Workflows",
   "Founder Collaboration",
 ];
 
 const productGroups = [
   {
     category: "Startup Products",
-    products: [["Upbeater", "AI-native startup SaaS product built from early-stage product direction to execution."]],
+    products: [["Upbeater", "Human-AI Workforce Platform with a functional Phase 1 MVP and AI-powered onboarding."]],
   },
   {
     category: "Enterprise Products",
@@ -59,13 +60,13 @@ export function DesktopShell() {
             <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_16.25rem]">
               <div className="relative z-10 lg:pr-1">
                 <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#8A5A2B]">
-                  Sarmad Hussain · Senior Software Engineer | Product Engineer
+                  Sarmad Hussain · Software Engineer | Full-stack & AI
                 </p>
                 <h1 className="font-display mt-2 max-w-none text-[clamp(2.4rem,11vw,4rem)] font-black uppercase leading-[0.96] text-[#111827] md:text-5xl lg:text-[3.25rem]">
                   Turning product ideas into scalable software and AI-enabled workflows.
                 </h1>
                 <p className="mt-2.5 max-w-3xl text-[19px] leading-8 text-slate-600">
-                  From global banking and payroll systems to startup MVPs and AI products, I help founders and teams build software that scales.
+                  With 6+ years in software engineering, I build full-stack products and AI-enabled workflows, working with teams from business requirements and technical decisions through implementation. My work spans enterprise systems, startup MVPs, and business workflow automation.
                 </p>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <CalendlyButton label="Book a Discovery Call" className="w-full sm:w-auto" />
@@ -87,10 +88,10 @@ export function DesktopShell() {
             <Metric value="5x" label="Techlogix Achiever of the Month" />
           </StaggerItem>
           <StaggerItem>
-            <Metric value="10+" label="Products Built From Start to Finish" />
+            <Metric value="6+" label="Years in Software Engineering" />
           </StaggerItem>
           <StaggerItem>
-            <Metric value="150+" label="Frontend Features Delivered" />
+            <Metric value="50+" label="Responsive Frontend Features Delivered" />
           </StaggerItem>
         </StaggerGroup>
 
@@ -133,6 +134,8 @@ export function DesktopShell() {
           </section>
         </Reveal>
 
+        <Reveal><AboutWindow /></Reveal>
+
         <Reveal>
           <IndustriesSection compact />
         </Reveal>
@@ -143,7 +146,7 @@ export function DesktopShell() {
               <div>
                 <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#8A5A2B]">Featured case study</p>
                 <h2 className="font-heading mt-3 text-3xl font-semibold text-[#111827]">Upbeater</h2>
-                <p className="mt-2 text-lg text-[#8A5A2B]">AI-native SaaS platform built from scratch</p>
+                <p className="mt-2 text-lg text-[#8A5A2B]">Human-AI Workforce Platform</p>
                 <div className="mt-4 space-y-2 text-base leading-7 text-slate-600">
                   <p>
                     <span className="font-semibold text-[#111827]">Role:</span> Founding Engineer
@@ -156,21 +159,21 @@ export function DesktopShell() {
                   </div>
                 </div>
                 <a
-                  href="https://upbeater.com/"
+                  href="/projects/upbeater"
                   target="_blank"
                   rel="noreferrer"
                   className="mt-5 inline-flex rounded-full border border-[#D4A373]/20 bg-[#FEFAE0] px-4 py-2 text-sm font-medium text-[#111827] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#FAEDCD]/45 hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none"
                 >
-                  Visit Upbeater ↗
+                  Read case study →
                 </a>
               </div>
               <div className="space-y-5">
                 <StaggerGroup className="grid gap-3 sm:grid-cols-2">
                   <StaggerItem>
-                    <ImpactMetric value="10+" label="Product modules and workflows shaped" />
+                    <ImpactMetric value="Phase 1" label="Functional MVP built from scratch" />
                   </StaggerItem>
                   <StaggerItem>
-                    <ImpactMetric value="AI" label="Workflow integration and automation planning" />
+                    <ImpactMetric value="AI" label="AI-powered user onboarding" />
                   </StaggerItem>
                   <StaggerItem>
                     <ImpactMetric value="MVP" label="Built from scratch with scalable foundations" />
@@ -180,7 +183,7 @@ export function DesktopShell() {
                   </StaggerItem>
                 </StaggerGroup>
                 <p className="text-base leading-7 text-slate-600">
-                  Worked closely with Upbeater's founders to turn early product ideas into a scalable technical foundation, covering frontend architecture, backend integration, AI workflow planning, and production-ready product execution.
+                  As a part-time Founding Engineer at this Europe-based startup, I built the initial MVP with AI-powered onboarding and its PostgreSQL schema. I work directly with the founders on requirements, architecture, and full-stack implementation.
                 </p>
                 <StaggerGroup className="grid gap-2 sm:grid-cols-2">
                   {upbeaterContributions.map((item) => (
@@ -217,12 +220,12 @@ export function DesktopShell() {
                 <h2 className="font-heading text-2xl font-semibold text-[#111827]">Startup, enterprise, and business platforms.</h2>
               </div>
               <a
-                href={RESUME_URL}
+                href={CONTACT_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="text-sm font-medium text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-[#111827] active:translate-y-0 motion-reduce:transform-none"
               >
-                Download Resume ↗
+                Get in touch
               </a>
             </div>
             <StaggerGroup className="grid gap-4 md:grid-cols-3">

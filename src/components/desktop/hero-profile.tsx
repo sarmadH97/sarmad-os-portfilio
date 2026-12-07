@@ -3,17 +3,17 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, FileText, Github, Linkedin } from "lucide-react";
 import { useEffect, useState } from "react";
-import { GITHUB_URL, LINKEDIN_URL, PROFILE_PHOTO_URL, RESUME_URL } from "@/lib/links";
+import { GITHUB_URL, LINKEDIN_URL, PROFILE_PHOTO_URL, CONTACT_URL } from "@/lib/links";
 
 const photoSrc = PROFILE_PHOTO_URL;
 
-const stats = ["6+ Years Experience", "10+ Products Built"];
-const availability = ["Founding Engineer Roles", "Senior Software Engineer Roles", "Startup Partnerships"];
+const stats = ["6+ Years Experience", "Full-stack & AI Development"];
+const availability = ["Founding Engineer Roles", "Full-stack & AI Engineering", "Technical Consulting"];
 
 const socials = [
   { label: "LinkedIn", href: LINKEDIN_URL, icon: Linkedin },
   { label: "GitHub", href: GITHUB_URL, icon: Github },
-  { label: "Resume", href: RESUME_URL, icon: FileText },
+  { label: "Contact", href: CONTACT_URL, icon: FileText },
 ];
 
 export function HeroProfile() {
@@ -57,7 +57,7 @@ export function HeroProfile() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="font-heading text-lg font-semibold text-[#111827]">Sarmad Hussain</p>
-              <p className="mt-1 text-sm font-medium text-[#8A5A2B]">Senior Software Engineer | Product Engineer</p>
+              <p className="mt-1 text-sm font-medium text-[#8A5A2B]">Software Engineer | Full-stack & AI</p>
             </div>
             <span className="rounded-full bg-[#FAEDCD] px-2.5 py-1 text-[11px] font-semibold text-[#8A5A2B]">Available</span>
           </div>
