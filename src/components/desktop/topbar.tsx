@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CalendlyButton } from "@/components/ui/calendly-button";
-import { RESUME_URL } from "@/lib/links";
+import { CONTACT_URL } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 interface TopBarProps {
@@ -67,7 +67,7 @@ export function TopBar({ onOpenTerminal }: TopBarProps) {
               {item.label}
             </Link>
           ))}
-          <a href={RESUME_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-[#D4A373]/20 px-3 py-1 text-[#111827] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAEDCD]/45 active:translate-y-0 motion-reduce:transform-none"><FileText className="h-3.5 w-3.5" aria-hidden="true" />Resume ↗</a>
+          <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-[#D4A373]/20 px-3 py-1 text-[#111827] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAEDCD]/45 active:translate-y-0 motion-reduce:transform-none"><FileText className="h-3.5 w-3.5" aria-hidden="true" />Get in touch</a>
           <button onClick={onOpenTerminal} className="rounded-full border border-[#D4A373]/20 px-3 py-1 text-[#111827] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAEDCD]/45 active:translate-y-0 motion-reduce:transform-none">Terminal</button>
           <CalendlyButton label="Book a Call" className="px-3 py-1 text-xs" />
         </nav>
@@ -104,7 +104,7 @@ export function TopBar({ onOpenTerminal }: TopBarProps) {
               {item.label}
             </Link>
           ))}
-          <a href={RESUME_URL} target="_blank" rel="noreferrer" onClick={closeMenu} className="inline-flex items-center gap-2 rounded-2xl px-3 py-3 text-[#111827] transition hover:bg-[#FEFAE0]/65"><FileText className="h-4 w-4" aria-hidden="true" />Resume ↗</a>
+          <a href={CONTACT_URL} target="_blank" rel="noreferrer" onClick={closeMenu} className="inline-flex items-center gap-2 rounded-2xl px-3 py-3 text-[#111827] transition hover:bg-[#FEFAE0]/65"><FileText className="h-4 w-4" aria-hidden="true" />Get in touch</a>
           <button onClick={openTerminal} className="rounded-2xl px-3 py-3 text-left text-[#111827] transition hover:bg-[#FEFAE0]/65">Terminal</button>
           <CalendlyButton label="Book a Call" className="w-full px-3 py-3 text-sm" />
           <div className="flex items-center gap-3 px-3 py-2 text-xs text-slate-500">

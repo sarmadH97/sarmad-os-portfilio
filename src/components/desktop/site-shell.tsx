@@ -2,11 +2,11 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { TerminalWindow } from "@/components/terminal/terminal-window";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
 import { CalendlyButton } from "@/components/ui/calendly-button";
-import { RESUME_URL } from "@/lib/links";
+import { CONTACT_URL } from "@/lib/links";
 import { usePathname } from "next/navigation";
 import { BootSequence } from "./boot-sequence";
 import { TopBar } from "./topbar";
@@ -16,9 +16,9 @@ const BOOT_KEY = "sarmad_os_booted";
 
 const openTo = [
   "Founding Engineer Roles",
-  "Senior Software Engineer Roles",
+  "Full-stack & AI Engineering",
   "Product Engineering Teams",
-  "AI-Focused Startups",
+  "Technical Consulting",
   "Technical Leadership Opportunities",
   "Select Founder Partnerships",
 ];
@@ -27,6 +27,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [showBoot, setShowBoot] = useState(true);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const terminalRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
 
@@ -41,6 +42,27 @@ export function SiteShell({ children }: { children: ReactNode }) {
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
+
+  useEffect(() => {
+    if (!terminalOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const frame = requestAnimationFrame(() => terminalRef.current?.querySelector<HTMLInputElement>("input")?.focus());
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setTerminalOpen(false);
+      if (event.key !== "Tab") return;
+      const controls = terminalRef.current?.querySelectorAll<HTMLElement>('button, a[href], input, [tabindex="0"]');
+      if (!controls?.length) return;
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", handleKey);
+      previousFocus?.focus();
+    };
+  }, [terminalOpen]);
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#FEFAE0] text-[#111827]">
@@ -86,14 +108,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </div>
           </Reveal>
           <Reveal className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 sm:px-5 md:pb-20">
-            <div className="rounded-[1.5rem] border border-[#D4A373]/10 bg-[#FAEDCD]/80 p-5 shadow-xl shadow-[#D4A373]/10 backdrop-blur-xl transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#D4A373]/20 hover:shadow-2xl motion-reduce:transform-none md:rounded-[2rem] md:p-10">
-              <p className="text-sm font-medium text-[#8A5A2B]">Ready to turn the idea into a real product?</p>
+            <div id="contact" className="scroll-mt-28 rounded-[1.5rem] border border-[#D4A373]/10 bg-[#FAEDCD]/80 p-5 shadow-xl shadow-[#D4A373]/10 backdrop-blur-xl transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#D4A373]/20 hover:shadow-2xl motion-reduce:transform-none md:rounded-[2rem] md:p-10">
+              <p className="text-sm font-medium text-[#8A5A2B]">Have a product or engineering challenge?</p>
               <div className="mt-3 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-                <h2 className="font-heading max-w-2xl text-[clamp(1.6rem,8vw,2rem)] font-semibold leading-tight text-[#111827] md:text-3xl">Let’s map the MVP, product risks, and fastest path to launch.</h2>
+                <h2 className="font-heading max-w-2xl text-[clamp(1.6rem,8vw,2rem)] font-semibold leading-tight text-[#111827] md:text-3xl">Let’s talk about your product, team, and what needs to work.</h2>
                 <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <CalendlyButton label="Book a Discovery Call" className="w-full sm:w-auto" />
-                  <a href={RESUME_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[#D4A373]/20 bg-[#FEFAE0] px-5 py-3 text-sm font-medium text-[#111827] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#FAEDCD]/45 hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none sm:w-auto">Download Resume</a>
-                  <CalendlyButton label="Discuss Your MVP" variant="secondary" className="w-full sm:w-auto" />
+                  <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[#D4A373]/20 bg-[#FEFAE0] px-5 py-3 text-sm font-medium text-[#111827] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#FAEDCD]/45 hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none sm:w-auto">Get in touch</a>
+                  <CalendlyButton label="Discuss your project" variant="secondary" className="w-full sm:w-auto" />
                 </div>
               </div>
             </div>
@@ -111,6 +133,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
             onClick={() => setTerminalOpen(false)}
           >
             <motion.div
+              ref={terminalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="terminal-title"
               drag={!isMobile}
               dragMomentum={false}
               onClick={(e) => e.stopPropagation()}
@@ -121,7 +147,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               className="mx-auto mt-12 flex h-[80vh] w-[95vw] max-w-4xl flex-col rounded-2xl border border-[#D4A373]/15 bg-[#050302]/95 shadow-2xl backdrop-blur-2xl md:mt-16 md:h-auto md:w-full"
             >
               <div className="flex items-center justify-between border-b border-[#D4A373]/15 px-4 py-2">
-                <p className="text-sm text-slate-200">SarmadOS Terminal</p>
+                <p id="terminal-title" className="text-sm text-slate-200">SarmadOS Terminal</p>
                 <button onClick={() => setTerminalOpen(false)} className="rounded-md px-2 py-1 text-xs text-slate-300 hover:bg-white/10">Close</button>
               </div>
               <div className="min-h-0 flex-1 resize-none overflow-auto p-3 md:resize-y md:p-4" style={{ minHeight: isMobile ? undefined : 320, maxHeight: isMobile ? undefined : "75vh" }}>

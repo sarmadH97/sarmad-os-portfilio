@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://sarmadhussain.dev/experience" },
   title: "Experience | Enterprise & AI Product Engineering — Sarmad Hussain",
   description: "6+ years of software engineering experience across banking, payroll, government procurement AI, and fintech, from Techlogix to founding engineer roles.",
 };

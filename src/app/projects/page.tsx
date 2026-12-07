@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://sarmadhussain.dev/projects" },
   title: "Projects | Fintech, SaaS & AI Case Studies — Sarmad Hussain",
-  description: "Explore case studies from Upbeater, government procurement AI, global payroll platforms, and fintech systems built by engineer Sarmad Hussain.",
+  description: "Explore Upbeater, multi-agent engineering, business prototypes, TERRA, and enterprise software work by Sarmad Hussain.",
 };
 
 import { SiteShell } from "@/components/desktop/site-shell";
